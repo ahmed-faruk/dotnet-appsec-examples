@@ -11,9 +11,11 @@ Companion runnable `.NET 10` example for the article:
 
 - `Vulnerable/ToolRunner.cs` — Uses `UseShellExecute = false` and `ProcessStartInfo.ArgumentList`, but omits allowlist validation and `--` before positional arguments.
 - `Fixed/ToolRunner.cs` — Validates positional tokens with an explicit length bound + `[GeneratedRegex]`, inserts `--` after wrapper options, and rejects leading-dash or Windows `/` flag prefixes.
+- `Program.cs` — Self-contained runtime verification suite that executes both implementations and asserts that `VulnerableDemo` passes `--config=override` as an option while `FixedDemo` blocks all 7 invalid/flag-like inputs and passes exact `deploy --quiet -- Prod release-1.0`.
 
-## Build & Verify
+## Build & Run Verification
 
 ```bash
 dotnet build
+dotnet run --no-build
 ```

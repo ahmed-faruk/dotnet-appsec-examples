@@ -1,4 +1,4 @@
-name: Build .NET AppSec Examples
+name: Build & Run .NET AppSec Examples
 
 on:
   push:
@@ -7,17 +7,19 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  build-and-verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      - name: Build all example projects
+      - name: Build and execute all example self-tests
         run: |
           set -euo pipefail
           for proj in */*.csproj; do
-            echo "Building $proj..."
+            echo "=== Building $proj ==="
             dotnet build "$proj" --nologo --verbosity minimal
+            echo "=== Running $proj ==="
+            dotnet run --project "$proj" --no-build
           done
